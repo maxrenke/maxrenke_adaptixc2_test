@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  adaptix-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: adaptix-server
+    ports:
+      - "4321:4321"  # Teamserver port
+      - "8080:8080"  # HTTP listener port (for beacons)
+      - "4444:4444"  # TCP listener port (for beacons)
+    volumes:
+      - ./data/server:/app/data
+      - ./logs/server:/app/logs
+    environment:
+      - ADAPTIX_INTERFACE=0.0.0.0
+      - ADAPTIX_PORT=4321
+      - ADAPTIX_PASSWORD=pass
+    networks:
+      - adaptix-network
+    restart: unless-stopped
+
+  adaptix-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: adaptix-client
+    ports:
+      - "5900:5900"  # VNC port for GUI access
+    volumes:
+      - ./data/client:/app/data
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=:1
+      - VNC_PW=adaptix123
+    networks:
+      - adaptix-network
+    depends_on:
+      - adaptix-server
+    restart: unless-stopped
+
+networks:
+  adaptix-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16
