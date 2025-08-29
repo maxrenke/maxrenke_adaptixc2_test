@@ -1,3 +1,4 @@
+# Build outputs and temporary files
 cmake-build-debug/
 objects_http/
 objects_smb/
@@ -13,3 +14,111 @@ AdaptixClient/*.log
 AdaptixClient/cmake_*
 AdaptixClient/Makefile
 AdaptixServer/build_error.log
+
+# Docker and container files
+.docker/
+docker-compose.override.yml
+*.dockerfile
+
+# Security and secrets (excluding default test configs)
+*.key
+*.crt
+*.p12
+*.pfx
+*.pem
+# Keep the default test SSL files but ignore production ones
+!server.rsa.key
+!server.rsa.crt
+
+# Database files (keep test database)
+data/server/*.db-*
+data/server/*.db-wal
+data/server/*.db-shm
+data/server/backup/
+
+# Logs and runtime files
+logs/**/*.log
+logs/**/*.txt
+*.log
+*.pid
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# IDE and editor files
+.vscode/
+*.swp
+*.swo
+*~
+.vim/
+
+# Go specific
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+go.work
+go.work.sum
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# C++ specific
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Personal/local configuration
+config.local.json
+profile.local.json
+*.local.*
+local_*
+
+# Test and development files
+test_output/
+dev_notes/
+*.tmp
+*.temp
+.env
+.env.local
